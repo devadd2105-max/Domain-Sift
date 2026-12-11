@@ -1,0 +1,27 @@
+Domain-Sift: samples/office-day.log
+  7,079 lookups from 20 machines; 239 single-word or local names skipped
+
+  [LIKELY INFECTED] 10.30.0.14: 121 machine-made-looking names, 111 of them did not exist; 10 did resolve
+    Next: Isolate the machine and check it for malware (MITRE ATT&CK T1568.002, Domain Generation Algorithms). A name that resolved and looks like the failed ones is probably the control server.
+    Resolved, and looks like the failed names: mxrruxudazkcr.example
+    1.00  qqblbjwjwglhddmvxb.example  (letter runs rare in real names, long run of consonants, very random letters)
+    1.00  lkrwxqbwoqxokd.example  (letter runs rare in real names, long run of consonants, few dictionary words)
+    1.00  phvbjwnxlvkscqo.example  (letter runs rare in real names, very random letters, long run of consonants)
+    1.00  dqyxddfapvxmqamqx.example  (letter runs rare in real names, few dictionary words)
+    1.00  tkxwgjiklqqmqnzrgj.example  (letter runs rare in real names, very random letters, long run of consonants)
+    1.00  kykoyqnxmljvufkbg.example  (letter runs rare in real names, very random letters, few dictionary words)
+    1.00  efvgnhjjoqlkygg.example  (letter runs rare in real names, very random letters, few dictionary words)
+    1.00  bfuejdtguwgqeyo.example  (letter runs rare in real names, very random letters, few dictionary words)
+
+  Watch list (below the bar):
+    10.30.0.10: 23 odd-looking names, but most of them exist (23 answered)
+    10.30.0.29: 20 odd-looking names, but most of them exist (20 answered)
+    10.30.0.26: 20 odd-looking names, but most of them exist (20 answered)
+    10.30.0.11: 19 odd-looking names, but most of them exist (19 answered)
+    10.30.0.28: 18 odd-looking names, but most of them exist (18 answered)
+    10.30.0.13: 17 odd-looking names, but most of them exist (17 answered)
+    10.30.0.12: 17 odd-looking names, but most of them exist (17 answered)
+    10.30.0.15: 14 odd-looking names, but most of them exist (14 answered)
+    10.30.0.20: 14 odd-looking names, but most of them exist (14 answered)
+    10.30.0.21: 13 odd-looking names, but most of them exist (13 answered)
+    ...and 9 more

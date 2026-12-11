@@ -1,0 +1,2639 @@
+{
+  "file": "samples/office-day.log",
+  "lookups": 7079,
+  "skipped_no_suffix": 239,
+  "machines": 20,
+  "threshold": 0.8263,
+  "alerts": [
+    {
+      "machine": "10.30.0.14",
+      "verdict": "likely infected",
+      "reason": "121 machine-made-looking names, 111 of them did not exist; 10 did resolve",
+      "next_step": "Isolate the machine and check it for malware (MITRE ATT&CK T1568.002, Domain Generation Algorithms). A name that resolved and looks like the failed ones is probably the control server.",
+      "lookups": 491,
+      "distinct_names": 169,
+      "flagged": 121,
+      "did_not_exist": 111,
+      "resolved": [
+        "d1i4ib8q4xojw7.cloudfront.net",
+        "d8edh72w8pq4ut.cloudfront.net",
+        "ddfcnjga4t2c0y.cloudfront.net",
+        "der5dyqp8ennov.cloudfront.net",
+        "dvxnxzcr4gobgf.cloudfront.net",
+        "dxg43udk0sulbt.cloudfront.net",
+        "dymmrkbu1apn7i.cloudfront.net",
+        "dzh140b5f0bebg.cloudfront.net",
+        "mxrruxudazkcr.example",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [
+        "mxrruxudazkcr.example"
+      ],
+      "examples": [
+        {
+          "name": "qqblbjwjwglhddmvxb.example",
+          "score": 1.0,
+          "why": [
+            "letter runs rare in real names",
+            "long run of consonants",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "lkrwxqbwoqxokd.example",
+          "score": 1.0,
+          "why": [
+            "letter runs rare in real names",
+            "long run of consonants",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "phvbjwnxlvkscqo.example",
+          "score": 1.0,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "dqyxddfapvxmqamqx.example",
+          "score": 1.0,
+          "why": [
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "tkxwgjiklqqmqnzrgj.example",
+          "score": 1.0,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "kykoyqnxmljvufkbg.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "efvgnhjjoqlkygg.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "bfuejdtguwgqeyo.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "ywyqjfznwskmtuqsvb.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "lnjtnqkwwlnrxklja.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "long run of consonants",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "mxnutgiuqgqahnxlxe.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "tbhgbkdyfwbnkdtc.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "mddvbhyygqcup.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dtcfgykkeaxhxrxyao.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "fceyknrwfhlytcsqa.example",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "machine": "10.30.0.10",
+      "verdict": "watch",
+      "reason": "23 odd-looking names, but most of them exist (23 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 299,
+      "distinct_names": 76,
+      "flagged": 23,
+      "did_not_exist": 0,
+      "resolved": [
+        "d3i9fhrwkcnr1p.cloudfront.net",
+        "d5blz5kfngc1qo.cloudfront.net",
+        "d5wcpafq42uzyk.cloudfront.net",
+        "d8wh7nevvp1a0v.cloudfront.net",
+        "da4dwvzeslsr8z.cloudfront.net",
+        "dc0ign4po4nrh3.cloudfront.net",
+        "dc49lgj80u3vh6.cloudfront.net",
+        "dcjcetegi6vbev.cloudfront.net",
+        "dcoge00yjthkfu.cloudfront.net",
+        "djr53ucnyscknu.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dug4gfdetvo4ui.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dqlijggpfjuzp7.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dc0ign4po4nrh3.cloudfront.net",
+          "score": 0.995,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5blz5kfngc1qo.cloudfront.net",
+          "score": 0.991,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dxdohl3vhn8wxd.cloudfront.net",
+          "score": 0.991,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dnev2lqnpc0iw4.cloudfront.net",
+          "score": 0.985,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dcoge00yjthkfu.cloudfront.net",
+          "score": 0.984,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d3i9fhrwkcnr1p.cloudfront.net",
+          "score": 0.973,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5wcpafq42uzyk.cloudfront.net",
+          "score": 0.97,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dqfp2o2t43gc4l.cloudfront.net",
+          "score": 0.965,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dzf1qj31cvq5ge.cloudfront.net",
+          "score": 0.959,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d8wh7nevvp1a0v.cloudfront.net",
+          "score": 0.953,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dvixittt7zcj5u.cloudfront.net",
+          "score": 0.951,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dl2gkhj041e6ut.cloudfront.net",
+          "score": 0.942,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "djr53ucnyscknu.cloudfront.net",
+          "score": 0.924,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.29",
+      "verdict": "watch",
+      "reason": "20 odd-looking names, but most of them exist (20 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 287,
+      "distinct_names": 75,
+      "flagged": 20,
+      "did_not_exist": 0,
+      "resolved": [
+        "d0xm0dq8kj73rk.cloudfront.net",
+        "d32sycam7m6lsk.cloudfront.net",
+        "d3tui2y00pji5q.cloudfront.net",
+        "d4zmuwgy90a8rj.cloudfront.net",
+        "d5zpndbehpi2kr.cloudfront.net",
+        "d92b1tis7xt4qf.cloudfront.net",
+        "da9cbz1uy7nmvu.cloudfront.net",
+        "db3w2kvjorjmn6.cloudfront.net",
+        "dbbv62kr0zo3fr.cloudfront.net",
+        "dehk8dnk3crn07.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "db3w2kvjorjmn6.cloudfront.net",
+          "score": 0.994,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5zpndbehpi2kr.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "deqv3y4f1fctmd.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dbbv62kr0zo3fr.cloudfront.net",
+          "score": 0.986,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dnba8hhs8i61c0.cloudfront.net",
+          "score": 0.982,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d4zmuwgy90a8rj.cloudfront.net",
+          "score": 0.982,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dofswx66x2gifq.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dz14d6qqcjelad.cloudfront.net",
+          "score": 0.954,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dmdzq7cflg734g.cloudfront.net",
+          "score": 0.947,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d3tui2y00pji5q.cloudfront.net",
+          "score": 0.945,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dqomiv9ys3l9lj.cloudfront.net",
+          "score": 0.929,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dehk8dnk3crn07.cloudfront.net",
+          "score": 0.92,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dz7snw2kx92cin.cloudfront.net",
+          "score": 0.911,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "docee2vrd325c1.cloudfront.net",
+          "score": 0.906,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.26",
+      "verdict": "watch",
+      "reason": "20 odd-looking names, but most of them exist (20 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 338,
+      "distinct_names": 74,
+      "flagged": 20,
+      "did_not_exist": 0,
+      "resolved": [
+        "d36skdmfuunu15.cloudfront.net",
+        "d3cqie3isvagfo.cloudfront.net",
+        "d5xpni4z4daeek.cloudfront.net",
+        "d713pgf31qlwoa.cloudfront.net",
+        "d76btdi1kb2tj3.cloudfront.net",
+        "dak3iofw10yn1v.cloudfront.net",
+        "dbjqhkn5hxmc7u.cloudfront.net",
+        "deaogfwp2kkh08.cloudfront.net",
+        "dep56bv8mnes1i.cloudfront.net",
+        "dfck7jecswgjxs.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dbjqhkn5hxmc7u.cloudfront.net",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dfck7jecswgjxs.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d3cqie3isvagfo.cloudfront.net",
+          "score": 0.991,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d36skdmfuunu15.cloudfront.net",
+          "score": 0.988,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dykmx5p05tebcx.cloudfront.net",
+          "score": 0.988,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dlq4bbno9hflkr.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dp7y4aua3kj3jr.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5xpni4z4daeek.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dpxbnqxwacu281.cloudfront.net",
+          "score": 0.974,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "dlorssulcyt3ae.cloudfront.net",
+          "score": 0.932,
+          "why": [
+            "very random letters",
+            "letter runs rare in real names",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dep56bv8mnes1i.cloudfront.net",
+          "score": 0.925,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dkapqy7c0smbi3.cloudfront.net",
+          "score": 0.923,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d713pgf31qlwoa.cloudfront.net",
+          "score": 0.92,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "deaogfwp2kkh08.cloudfront.net",
+          "score": 0.92,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.11",
+      "verdict": "watch",
+      "reason": "19 odd-looking names, but most of them exist (19 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 442,
+      "distinct_names": 76,
+      "flagged": 19,
+      "did_not_exist": 0,
+      "resolved": [
+        "d1mhx162dvdghr.cloudfront.net",
+        "d6oiqa3i91swlw.cloudfront.net",
+        "d7nuoasf90tc2a.cloudfront.net",
+        "d8u1hfsb3n95iz.cloudfront.net",
+        "danfeb2gm3z13g.cloudfront.net",
+        "de4n8s6o14slke.cloudfront.net",
+        "debc55vhbd8cjc.cloudfront.net",
+        "dgxkuwccdc5bin.cloudfront.net",
+        "dknsua97naquos.cloudfront.net",
+        "dlih3l09jrfooo.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dq60n8jzgjbq2k.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dgxkuwccdc5bin.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dtdg0oty5ym4ep.cloudfront.net",
+          "score": 0.994,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d6oiqa3i91swlw.cloudfront.net",
+          "score": 0.981,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "danfeb2gm3z13g.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "du369k0cjs6ukn.cloudfront.net",
+          "score": 0.977,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "de4n8s6o14slke.cloudfront.net",
+          "score": 0.971,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ds8g2lcbo5132z.cloudfront.net",
+          "score": 0.967,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7nuoasf90tc2a.cloudfront.net",
+          "score": 0.964,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dw3dzui7gcnrgf.cloudfront.net",
+          "score": 0.962,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dknsua97naquos.cloudfront.net",
+          "score": 0.96,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d1mhx162dvdghr.cloudfront.net",
+          "score": 0.947,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dtv4p75gke5wpb.cloudfront.net",
+          "score": 0.929,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dzvmy5yzvocej3.cloudfront.net",
+          "score": 0.927,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.28",
+      "verdict": "watch",
+      "reason": "18 odd-looking names, but most of them exist (18 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 425,
+      "distinct_names": 71,
+      "flagged": 18,
+      "did_not_exist": 0,
+      "resolved": [
+        "d1e2fqqeegnvdp.cloudfront.net",
+        "d7j7g8718cjwhb.cloudfront.net",
+        "d99xou6cxhqmrs.cloudfront.net",
+        "daglmnt5zg2m9b.cloudfront.net",
+        "dbmygv9psjryoy.cloudfront.net",
+        "df9rb3av2i1tah.cloudfront.net",
+        "dg5i7m6soqnn4q.cloudfront.net",
+        "dhfr7n9wkjmnhj.cloudfront.net",
+        "dl8jxtyh8no0jr.cloudfront.net",
+        "dljlwszwzkw4st.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "d1e2fqqeegnvdp.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dzykmdqh3bbfn9.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dtfndkwde5vxxy.cloudfront.net",
+          "score": 0.993,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dlqp4dxyky8563.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dhfr7n9wkjmnhj.cloudfront.net",
+          "score": 0.99,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dzyg6107xhc6kx.cloudfront.net",
+          "score": 0.989,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dw4uumoj2yluxq.cloudfront.net",
+          "score": 0.989,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dljlwszwzkw4st.cloudfront.net",
+          "score": 0.989,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "dbmygv9psjryoy.cloudfront.net",
+          "score": 0.988,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dg5i7m6soqnn4q.cloudfront.net",
+          "score": 0.983,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7j7g8718cjwhb.cloudfront.net",
+          "score": 0.981,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dpfbfy6zx05fov.cloudfront.net",
+          "score": 0.977,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dl8jxtyh8no0jr.cloudfront.net",
+          "score": 0.957,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d99xou6cxhqmrs.cloudfront.net",
+          "score": 0.951,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "daglmnt5zg2m9b.cloudfront.net",
+          "score": 0.936,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.13",
+      "verdict": "watch",
+      "reason": "17 odd-looking names, but most of them exist (17 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 302,
+      "distinct_names": 74,
+      "flagged": 17,
+      "did_not_exist": 0,
+      "resolved": [
+        "d2dbjl5tb0kqq2.cloudfront.net",
+        "d6063vde5a9g1r.cloudfront.net",
+        "d74gefctzfv3pp.cloudfront.net",
+        "dbohl9naempjvk.cloudfront.net",
+        "ddxx4ivm1v5cvh.cloudfront.net",
+        "dil5hbsqyf7d2o.cloudfront.net",
+        "dj3blmsuflnb7j.cloudfront.net",
+        "dox3vvn137zosj.cloudfront.net",
+        "du2vxl44c3nq5m.cloudfront.net",
+        "duqqjt9lyd5mpt.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dj3blmsuflnb7j.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dil5hbsqyf7d2o.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ddxx4ivm1v5cvh.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dbohl9naempjvk.cloudfront.net",
+          "score": 0.988,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dvv8gj3tarowjy.cloudfront.net",
+          "score": 0.984,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "duqqjt9lyd5mpt.cloudfront.net",
+          "score": 0.976,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dy5c8uhej260mc.cloudfront.net",
+          "score": 0.972,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d2dbjl5tb0kqq2.cloudfront.net",
+          "score": 0.97,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "du2vxl44c3nq5m.cloudfront.net",
+          "score": 0.961,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dwcapx00b6ftgm.cloudfront.net",
+          "score": 0.951,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dy2wgncipzd8fy.cloudfront.net",
+          "score": 0.944,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d6063vde5a9g1r.cloudfront.net",
+          "score": 0.934,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dzwo8gq4wlshin.cloudfront.net",
+          "score": 0.927,
+          "why": [
+            "very random letters",
+            "letter runs rare in real names",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "d74gefctzfv3pp.cloudfront.net",
+          "score": 0.922,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.12",
+      "verdict": "watch",
+      "reason": "17 odd-looking names, but most of them exist (17 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 294,
+      "distinct_names": 68,
+      "flagged": 17,
+      "did_not_exist": 0,
+      "resolved": [
+        "d02wr9i43wql4s.cloudfront.net",
+        "d1ces59nzqnxfs.cloudfront.net",
+        "d3n20dtj78r5c7.cloudfront.net",
+        "d59ea8sp52sucd.cloudfront.net",
+        "d7ebcz7eg6cxgv.cloudfront.net",
+        "d7w6tpyacu58n3.cloudfront.net",
+        "da6jkobmken8zn.cloudfront.net",
+        "dbaoi0smcu5ykx.cloudfront.net",
+        "dgf326p3dvrvaj.cloudfront.net",
+        "dgyhs01l9vwu22.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dv5lg6vrvcyk0m.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dbaoi0smcu5ykx.cloudfront.net",
+          "score": 0.995,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d59ea8sp52sucd.cloudfront.net",
+          "score": 0.995,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7ebcz7eg6cxgv.cloudfront.net",
+          "score": 0.993,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dtey7w5q4s8wzw.cloudfront.net",
+          "score": 0.986,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dgf326p3dvrvaj.cloudfront.net",
+          "score": 0.986,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7w6tpyacu58n3.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d1ces59nzqnxfs.cloudfront.net",
+          "score": 0.976,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dm6mzk72fgmcs1.cloudfront.net",
+          "score": 0.975,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "da6jkobmken8zn.cloudfront.net",
+          "score": 0.972,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dmanl0g7fnwxmv.cloudfront.net",
+          "score": 0.952,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d3n20dtj78r5c7.cloudfront.net",
+          "score": 0.946,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dy9p53ljqnu8jl.cloudfront.net",
+          "score": 0.927,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d02wr9i43wql4s.cloudfront.net",
+          "score": 0.925,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.15",
+      "verdict": "watch",
+      "reason": "14 odd-looking names, but most of them exist (14 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 382,
+      "distinct_names": 70,
+      "flagged": 14,
+      "did_not_exist": 0,
+      "resolved": [
+        "d1kdt7itnnucyb.cloudfront.net",
+        "d2e3swf2bc4g5l.cloudfront.net",
+        "d6wra2v7a3iw2l.cloudfront.net",
+        "d7zkpa8uuvhn6z.cloudfront.net",
+        "dcjif4q0dz4dww.cloudfront.net",
+        "dep6cq5yinlfhl.cloudfront.net",
+        "df7i6c0h3r5hk0.cloudfront.net",
+        "dl5rj4wsf9bjrk.cloudfront.net",
+        "dmyb0cbe6d7hwk.cloudfront.net",
+        "dpqr49543ycg6o.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "df7i6c0h3r5hk0.cloudfront.net",
+          "score": 0.994,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dxcwpaedrgt5ft.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d2e3swf2bc4g5l.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dmyb0cbe6d7hwk.cloudfront.net",
+          "score": 0.99,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d6wra2v7a3iw2l.cloudfront.net",
+          "score": 0.987,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dvgc6vsi4u894u.cloudfront.net",
+          "score": 0.984,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7zkpa8uuvhn6z.cloudfront.net",
+          "score": 0.981,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dcjif4q0dz4dww.cloudfront.net",
+          "score": 0.974,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d1kdt7itnnucyb.cloudfront.net",
+          "score": 0.957,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dep6cq5yinlfhl.cloudfront.net",
+          "score": 0.926,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dl5rj4wsf9bjrk.cloudfront.net",
+          "score": 0.918,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dycjxdul8nmwze.cloudfront.net",
+          "score": 0.912,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dpqr49543ycg6o.cloudfront.net",
+          "score": 0.86,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.20",
+      "verdict": "watch",
+      "reason": "14 odd-looking names, but most of them exist (14 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 369,
+      "distinct_names": 66,
+      "flagged": 14,
+      "did_not_exist": 0,
+      "resolved": [
+        "d3gcvlm6hl4y3w.cloudfront.net",
+        "d56m4s12ckk905.cloudfront.net",
+        "ddc0bh9lt4k8v8.cloudfront.net",
+        "df5jk6cf3uqdb7.cloudfront.net",
+        "djxzo3p5q86pwh.cloudfront.net",
+        "dlgqy9xmqx9xmc.cloudfront.net",
+        "dlmzrgsreml3oj.cloudfront.net",
+        "dmqxvlclbekvnv.cloudfront.net",
+        "dpxqbmdgblsqt7.cloudfront.net",
+        "dq86i84u19sdgc.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dpxqbmdgblsqt7.cloudfront.net",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "dmqxvlclbekvnv.cloudfront.net",
+          "score": 0.998,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "df5jk6cf3uqdb7.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "djxzo3p5q86pwh.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "drn3gedfk0y6vq.cloudfront.net",
+          "score": 0.991,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dvlql2zd8t35bo.cloudfront.net",
+          "score": 0.986,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dtxcx3k03v68br.cloudfront.net",
+          "score": 0.983,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dlmzrgsreml3oj.cloudfront.net",
+          "score": 0.967,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d3gcvlm6hl4y3w.cloudfront.net",
+          "score": 0.946,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ddc0bh9lt4k8v8.cloudfront.net",
+          "score": 0.943,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dlgqy9xmqx9xmc.cloudfront.net",
+          "score": 0.941,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "d56m4s12ckk905.cloudfront.net",
+          "score": 0.923,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dq86i84u19sdgc.cloudfront.net",
+          "score": 0.828,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.21",
+      "verdict": "watch",
+      "reason": "13 odd-looking names, but most of them exist (13 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 374,
+      "distinct_names": 66,
+      "flagged": 13,
+      "did_not_exist": 0,
+      "resolved": [
+        "d3r5pkck94gkmx.cloudfront.net",
+        "d60qopss651ljc.cloudfront.net",
+        "dgb9m1nt7x6rkq.cloudfront.net",
+        "dgq8bdrx9abi03.cloudfront.net",
+        "dgtpbqbimswfrg.cloudfront.net",
+        "dlbgsvss1e1ptj.cloudfront.net",
+        "dlu4jvbqhxpurq.cloudfront.net",
+        "dmotkfjapltwt7.cloudfront.net",
+        "dv5cpmvohlxyj6.cloudfront.net",
+        "dwb3bm3eouz2n7.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dlu4jvbqhxpurq.cloudfront.net",
+          "score": 0.999,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dgtpbqbimswfrg.cloudfront.net",
+          "score": 0.998,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dv5cpmvohlxyj6.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dlbgsvss1e1ptj.cloudfront.net",
+          "score": 0.996,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dxwck28v8p33hq.cloudfront.net",
+          "score": 0.995,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dgb9m1nt7x6rkq.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d60qopss651ljc.cloudfront.net",
+          "score": 0.989,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d3r5pkck94gkmx.cloudfront.net",
+          "score": 0.971,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dmotkfjapltwt7.cloudfront.net",
+          "score": 0.968,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dwj70l4nqll6bt.cloudfront.net",
+          "score": 0.963,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dwb3bm3eouz2n7.cloudfront.net",
+          "score": 0.962,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dgq8bdrx9abi03.cloudfront.net",
+          "score": 0.954,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.18",
+      "verdict": "watch",
+      "reason": "11 odd-looking names, but most of them exist (11 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 321,
+      "distinct_names": 61,
+      "flagged": 11,
+      "did_not_exist": 0,
+      "resolved": [
+        "d0ygnodu0gfk8q.cloudfront.net",
+        "d7k0xqax05beeb.cloudfront.net",
+        "d7qegoq6rxba8h.cloudfront.net",
+        "d9xdvyadfb9p4u.cloudfront.net",
+        "dhm9ltbsgwt3jd.cloudfront.net",
+        "djy7v352d28xeq.cloudfront.net",
+        "dlp3mr8wvcjx0c.cloudfront.net",
+        "dqdsej2loeqo45.cloudfront.net",
+        "du87wtz70kbyco.cloudfront.net",
+        "dujzn0y847e81a.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "d0ygnodu0gfk8q.cloudfront.net",
+          "score": 0.994,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dhm9ltbsgwt3jd.cloudfront.net",
+          "score": 0.993,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dqdsej2loeqo45.cloudfront.net",
+          "score": 0.992,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7qegoq6rxba8h.cloudfront.net",
+          "score": 0.976,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dlp3mr8wvcjx0c.cloudfront.net",
+          "score": 0.96,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d9xdvyadfb9p4u.cloudfront.net",
+          "score": 0.93,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dujzn0y847e81a.cloudfront.net",
+          "score": 0.913,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "djy7v352d28xeq.cloudfront.net",
+          "score": 0.889,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7k0xqax05beeb.cloudfront.net",
+          "score": 0.837,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "du87wtz70kbyco.cloudfront.net",
+          "score": 0.833,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.16",
+      "verdict": "watch",
+      "reason": "11 odd-looking names, but most of them exist (11 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 241,
+      "distinct_names": 63,
+      "flagged": 11,
+      "did_not_exist": 0,
+      "resolved": [
+        "d1nbpwq77xtjvs.cloudfront.net",
+        "d5f4zbnhtuljnb.cloudfront.net",
+        "d6j6buxq2cpprc.cloudfront.net",
+        "dd8z8z05gbngcp.cloudfront.net",
+        "df7z1q52sjs466.cloudfront.net",
+        "dqj376r4dhvibr.cloudfront.net",
+        "dreockuopxzh72.cloudfront.net",
+        "dtkjzhw56xvlen.cloudfront.net",
+        "dwwijnfqwhfrtg.cloudfront.net",
+        "dzcx48iqsgfk36.cloudfront.net"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "d6j6buxq2cpprc.cloudfront.net",
+          "score": 0.998,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5f4zbnhtuljnb.cloudfront.net",
+          "score": 0.994,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dwwijnfqwhfrtg.cloudfront.net",
+          "score": 0.993,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "long run of consonants"
+          ]
+        },
+        {
+          "name": "dtkjzhw56xvlen.cloudfront.net",
+          "score": 0.977,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "d1nbpwq77xtjvs.cloudfront.net",
+          "score": 0.951,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dreockuopxzh72.cloudfront.net",
+          "score": 0.947,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dzcx48iqsgfk36.cloudfront.net",
+          "score": 0.9,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dqj376r4dhvibr.cloudfront.net",
+          "score": 0.898,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dd8z8z05gbngcp.cloudfront.net",
+          "score": 0.831,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "df7z1q52sjs466.cloudfront.net",
+          "score": 0.83,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.19",
+      "verdict": "watch",
+      "reason": "10 odd-looking names, but most of them exist (10 answered)",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 280,
+      "distinct_names": 64,
+      "flagged": 10,
+      "did_not_exist": 0,
+      "resolved": [
+        "d2z9gwq6trqkpx.cloudfront.net",
+        "d3wc8zmcm2mnbj.cloudfront.net",
+        "d3zcy28aw1o1ae.cloudfront.net",
+        "d4wfntar18cnih.cloudfront.net",
+        "dc3ed82w5yvm7w.cloudfront.net",
+        "ddkyy7hvqlietz.cloudfront.net",
+        "dn745p4njnwg1d.cloudfront.net",
+        "dpz2qwz2om2ibo.cloudfront.net",
+        "dr8r9zvhc7hrih.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "d4wfntar18cnih.cloudfront.net",
+          "score": 0.993,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dn745p4njnwg1d.cloudfront.net",
+          "score": 0.985,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d3wc8zmcm2mnbj.cloudfront.net",
+          "score": 0.975,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d2z9gwq6trqkpx.cloudfront.net",
+          "score": 0.972,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dc3ed82w5yvm7w.cloudfront.net",
+          "score": 0.945,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dpz2qwz2om2ibo.cloudfront.net",
+          "score": 0.934,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d3zcy28aw1o1ae.cloudfront.net",
+          "score": 0.928,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ddkyy7hvqlietz.cloudfront.net",
+          "score": 0.926,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dr8r9zvhc7hrih.cloudfront.net",
+          "score": 0.851,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "few dictionary words"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.23",
+      "verdict": "watch",
+      "reason": "9 odd-looking names, below the 10-name bar",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 401,
+      "distinct_names": 62,
+      "flagged": 9,
+      "did_not_exist": 0,
+      "resolved": [
+        "d5dx5l29j7f2be.cloudfront.net",
+        "d5z7zpirjhhc0c.cloudfront.net",
+        "d8bd5ev0mgldss.cloudfront.net",
+        "db8zhaghmavn8y.cloudfront.net",
+        "dlh3vkwsg7qb8z.cloudfront.net",
+        "dm2iwgjuwsxkzw.cloudfront.net",
+        "dnu9l4lbg18ir6.cloudfront.net",
+        "dxbg5eg2kzhx2l.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dxbg5eg2kzhx2l.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dm2iwgjuwsxkzw.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dlh3vkwsg7qb8z.cloudfront.net",
+          "score": 0.994,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5z7zpirjhhc0c.cloudfront.net",
+          "score": 0.991,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5dx5l29j7f2be.cloudfront.net",
+          "score": 0.96,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "d8bd5ev0mgldss.cloudfront.net",
+          "score": 0.904,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "db8zhaghmavn8y.cloudfront.net",
+          "score": 0.903,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dnu9l4lbg18ir6.cloudfront.net",
+          "score": 0.901,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.27",
+      "verdict": "watch",
+      "reason": "8 odd-looking names, below the 10-name bar",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 390,
+      "distinct_names": 57,
+      "flagged": 8,
+      "did_not_exist": 0,
+      "resolved": [
+        "d5xeg5fe2aqnsy.cloudfront.net",
+        "dal19bunsxw2rr.cloudfront.net",
+        "dmvj533i8kntwg.cloudfront.net",
+        "dq9nt60sqshjgk.cloudfront.net",
+        "dtm1jeln9llfju.cloudfront.net",
+        "dz8lhqt5n1goqu.cloudfront.net",
+        "dzf9ug9h0orqqj.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dz8lhqt5n1goqu.cloudfront.net",
+          "score": 0.998,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d5xeg5fe2aqnsy.cloudfront.net",
+          "score": 0.99,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dmvj533i8kntwg.cloudfront.net",
+          "score": 0.979,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dq9nt60sqshjgk.cloudfront.net",
+          "score": 0.954,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dtm1jeln9llfju.cloudfront.net",
+          "score": 0.908,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dal19bunsxw2rr.cloudfront.net",
+          "score": 0.907,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dzf9ug9h0orqqj.cloudfront.net",
+          "score": 0.888,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.22",
+      "verdict": "watch",
+      "reason": "8 odd-looking names, below the 10-name bar",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 388,
+      "distinct_names": 55,
+      "flagged": 8,
+      "did_not_exist": 0,
+      "resolved": [
+        "d7fwsi1rj7zg8o.cloudfront.net",
+        "den2s7go3qjrkf.cloudfront.net",
+        "dguz56cf32au2w.cloudfront.net",
+        "dk5edk0xh9a6fh.cloudfront.net",
+        "dlvrdl5gtzx4un.cloudfront.net",
+        "dqpz4a3d3w0ii1.cloudfront.net",
+        "dvfjmvezjibqrb.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dvfjmvezjibqrb.cloudfront.net",
+          "score": 0.998,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dguz56cf32au2w.cloudfront.net",
+          "score": 0.995,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d7fwsi1rj7zg8o.cloudfront.net",
+          "score": 0.991,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dqpz4a3d3w0ii1.cloudfront.net",
+          "score": 0.981,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dlvrdl5gtzx4un.cloudfront.net",
+          "score": 0.969,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "den2s7go3qjrkf.cloudfront.net",
+          "score": 0.921,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dk5edk0xh9a6fh.cloudfront.net",
+          "score": 0.88,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.24",
+      "verdict": "watch",
+      "reason": "7 odd-looking names, below the 10-name bar",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 202,
+      "distinct_names": 58,
+      "flagged": 7,
+      "did_not_exist": 0,
+      "resolved": [
+        "d01rccja6ulzcl.cloudfront.net",
+        "davuj23k5m688e.cloudfront.net",
+        "dcfzpoybvqiq2r.cloudfront.net",
+        "di0jm4tz8alszc.cloudfront.net",
+        "dl56mc2maxc6wd.cloudfront.net",
+        "dw9w67877fnkqu.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dcfzpoybvqiq2r.cloudfront.net",
+          "score": 0.998,
+          "why": [
+            "letter runs rare in real names",
+            "very random letters",
+            "digits mixed into letters"
+          ]
+        },
+        {
+          "name": "dl56mc2maxc6wd.cloudfront.net",
+          "score": 0.993,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "d01rccja6ulzcl.cloudfront.net",
+          "score": 0.948,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dw9w67877fnkqu.cloudfront.net",
+          "score": 0.946,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "davuj23k5m688e.cloudfront.net",
+          "score": 0.922,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "di0jm4tz8alszc.cloudfront.net",
+          "score": 0.844,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.25",
+      "verdict": "watch",
+      "reason": "7 odd-looking names, below the 10-name bar",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 245,
+      "distinct_names": 55,
+      "flagged": 7,
+      "did_not_exist": 0,
+      "resolved": [
+        "d3c496fi9lw2zk.cloudfront.net",
+        "da9d8kznpx74u5.cloudfront.net",
+        "dg05coh62cdkba.cloudfront.net",
+        "dk0fwwakdu3acj.cloudfront.net",
+        "dktbwbspvrtdkj.cloudfront.net",
+        "do5a5eyj9nlwyl.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dktbwbspvrtdkj.cloudfront.net",
+          "score": 1.0,
+          "why": [
+            "letter runs rare in real names",
+            "long run of consonants",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dk0fwwakdu3acj.cloudfront.net",
+          "score": 0.984,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "dg05coh62cdkba.cloudfront.net",
+          "score": 0.973,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "do5a5eyj9nlwyl.cloudfront.net",
+          "score": 0.941,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "d3c496fi9lw2zk.cloudfront.net",
+          "score": 0.915,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "da9d8kznpx74u5.cloudfront.net",
+          "score": 0.887,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    },
+    {
+      "machine": "10.30.0.17",
+      "verdict": "watch",
+      "reason": "6 odd-looking names, below the 10-name bar",
+      "next_step": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows.",
+      "lookups": 369,
+      "distinct_names": 58,
+      "flagged": 6,
+      "did_not_exist": 0,
+      "resolved": [
+        "d4su860qqfw7es.cloudfront.net",
+        "ddl7ds67lxxz93.cloudfront.net",
+        "dp9rgnj5s1k7pv.cloudfront.net",
+        "duudqjd9ztua2m.cloudfront.net",
+        "dwqhh5f7tn6wyw.cloudfront.net",
+        "ocbc.com"
+      ],
+      "resolved_like_failed": [],
+      "examples": [
+        {
+          "name": "dwqhh5f7tn6wyw.cloudfront.net",
+          "score": 0.997,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "duudqjd9ztua2m.cloudfront.net",
+          "score": 0.982,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "d4su860qqfw7es.cloudfront.net",
+          "score": 0.971,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        },
+        {
+          "name": "ddl7ds67lxxz93.cloudfront.net",
+          "score": 0.944,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "ocbc.com",
+          "score": 0.924,
+          "why": [
+            "letter runs common in malware names",
+            "letter runs rare in real names",
+            "few dictionary words"
+          ]
+        },
+        {
+          "name": "dp9rgnj5s1k7pv.cloudfront.net",
+          "score": 0.889,
+          "why": [
+            "letter runs rare in real names",
+            "digits mixed into letters",
+            "very random letters"
+          ]
+        }
+      ]
+    }
+  ]
+}

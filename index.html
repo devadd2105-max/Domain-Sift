@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain-Sift: Spots machine-made domain names and the machines that look them up</title>
+<meta name="description" content="Some malware makes up hundreds of random-looking domain names a day to find its control server (MITRE ATT&amp;CK T1568.002). Domain-Sift scores each name with a small model trained on public data, then reads a DNS log and reports the machines that ask for many such names that do not exist. Python 3.10+ with no other packages.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<meta property="og:title" content="Domain-Sift: Spots machine-made domain names and the machines that look them up">
+<meta property="og:description" content="Some malware makes up hundreds of random-looking domain names a day to find its control server (MITRE ATT&amp;CK T1568.002). Domain-Sift scores each name with a small model trained on public data, then reads a DNS log and reports the machines that ask for many such names that do not exist. Python 3.10+ with no other packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/domain-sift</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#finds">how it works</a><a href="#run">run it</a><a href="#results">results</a><a href="#limits">honest limits</a><a href="#safety">safety</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/domain-sift — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./domain-sift --about<span class="cursor"></span></p>
+      <h1>Domain-Sift</h1>
+      <p class="tagline">Spots machine-made domain names and the machines that look them up</p>
+      <p class="summary">Some malware makes up hundreds of random-looking domain names a day to find its control server (MITRE ATT&amp;CK T1568.002). Domain-Sift scores each name with a small model trained on public data, then reads a DNS log and reports the machines that ask for many such names that do not exist. Python 3.10+ with no other packages.</p>
+      <ul class="chips" aria-label="ATT&amp;CK techniques and tools"><li>DNS</li><li>DGA detection</li><li>Machine learning</li><li>Python stdlib only</li></ul>
+      <div class="actions">
+        <a class="btn pri" href="https://github.com/devadd2105-max/Domain-Sift">View the code</a>
+        <a class="btn sec" href="#run">Run it</a>
+      </div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key results"><li class="stat"><div class="v">77%</div><div class="l">malware names caught</div><div class="n">17 families, public test split</div></li><li class="stat"><div class="v">59%</div><div class="l">unseen families</div><div class="n">8 families never trained on</div></li><li class="stat"><div class="v">1.1%</div><div class="l">normal names flagged</div><div class="n">of 17,779 held-out names</div></li><li class="stat"><div class="v">16/22</div><div class="l">infected machines</div><div class="n">using real unseen-family names</div></li></ul>
+  <section id="finds" aria-labelledby="h-finds"><h2 id="h-finds">how it works</h2><div class="tbl"><table><thead><tr><th scope="col">Step</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>1. Cut</td><td>Each name is cut to the part someone registered, with the Public Suffix List: <code>x7k2.ddns.net</code> becomes <code>x7k2</code></td></tr><tr><td>2. Score</td><td>12 numbers (randomness, consonant runs, digits, how common its letter runs are in real names) go into a logistic-regression model, with reasons in plain words</td></tr><tr><td>3. Judge</td><td>A machine is reported when it asked for 10+ machine-made-looking names and at least half did not exist. CDN names resolve, so they go on a watch list</td></tr></tbody></table></div></section><section id="run" aria-labelledby="h-run"><h2 id="h-run">run it</h2><pre><code><span class="p">$ </span>python -m domainsift check google.com cvyh1po636avyrsxebwbkn7.ddns.net
+<span class="cm"># a labelled practice DNS log, the same every time</span>
+<span class="p">$ </span>python -m domainsift simulate office.log --seed 7
+<span class="p">$ </span>python -m domainsift scan office.log --format html -o report.html
+<span class="cm"># score on public data it never trained on</span>
+<span class="p">$ </span>python tools/get_data.py &amp;&amp; python tools/train.py
+<span class="p">$ </span>python -m domainsift evaluate names-test</code></pre><ul class="log"><li><span class="tag warn">ALERT</span><span>10.30.0.14: 121 machine-made-looking names, 111 of them did not exist</span></li><li><span class="tag warn">C2?</span><span>resolved, and looks like the failed names: mxrruxudazkcr.example</span></li><li><span class="tag info">1.00</span><span>qqblbjwjwglhddmvxb.example (letter runs rare in real names, long run of consonants)</span></li><li><span class="tag info">WATCH</span><span>10.30.0.10: 23 odd-looking names, but most of them exist</span></li></ul></section><section id="results" aria-labelledby="h-results"><h2 id="h-results">results</h2><div class="tbl"><table><thead><tr><th scope="col">Test split (run once)</th><th scope="col">Caught</th></tr></thead><tbody><tr><td>Normal names wrongly flagged</td><td>195 of 17,779 (1.1%)</td></tr><tr><td>17 families seen in training</td><td>34,789 of 45,150 (77.1%)</td></tr><tr><td>8 families never seen</td><td>12,702 of 21,404 (59.3%)</td></tr></tbody></table></div><p>Normal names: Chromium's HSTS preload list. Malware names: <a href="https://github.com/chrmor/DGA_domains_dataset">Cucchiarelli et al. (2021)</a>, 25 families from 360 Netlab. On practice office days it found <strong>22 of 22</strong> machines running a made-up generator and <strong>16 of 22</strong> running real names from never-seen families, with <strong>0</strong> of 378 clean machines flagged. All 6 misses were matsnu or nymaim. 2,000 damaged logs gave no unhandled errors.</p></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">honest limits</h2><div class="tbl"><table><thead><tr><th scope="col">Case</th><th scope="col">Flagged</th></tr></thead><tbody><tr><td>Two dictionary words glued together</td><td>0 of 4</td></tr><tr><td>Short random names, 6 letters</td><td>3 of 4</td></tr><tr><td>Random but pronounceable syllables</td><td>0 of 4</td></tr><tr><td>Brand name plus digits</td><td>0 of 4</td></tr><tr><td>CDN host names (harmless)</td><td>1 of 3</td></tr><tr><td>Short real brands like xkcd (harmless)</td><td>1 of 5</td></tr><tr><td>Welsh and Polish place names (harmless)</td><td>1 of 4</td></tr><tr><td>Malay names and Chinese pinyin (harmless)</td><td>0 of 8</td></tr></tbody></table></div><div class="callout">Malware that builds names from dictionary words is mostly invisible to it, and it does no online lookups such as domain age. The normal names lean towards sites on Chrome's HTTPS list. <strong>Findings are leads to check, not proof.</strong></div></section><section id="safety" aria-labelledby="h-safety"><h2 id="h-safety">safety</h2><p>Domain-Sift only reads names and logs and never looks anything up. The practice infection uses a made-up generator whose names all end in <code>.example</code>; no malware code was run to make any data. The Public Suffix List ships under the MPL 2.0.</p></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/Domain-Sift">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>

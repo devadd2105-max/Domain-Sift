@@ -1,0 +1,200 @@
+{
+ "name": "Domain-Sift",
+ "slug": "domain-sift",
+ "repo": "devadd2105-max/Domain-Sift",
+ "tagline": "Spots machine-made domain names and the machines that look them up",
+ "banner_tagline": "DNS logs in, infected machines out",
+ "summary": "Some malware makes up hundreds of random-looking domain names a day to find its control server (MITRE ATT&CK T1568.002). Domain-Sift scores each name with a small model trained on public data, then reads a DNS log and reports the machines that ask for many such names that do not exist. Python 3.10+ with no other packages.",
+ "chips": [
+  "DNS",
+  "DGA detection",
+  "Machine learning",
+  "Python stdlib only"
+ ],
+ "stats": [
+  {
+   "value": "77%",
+   "label": "malware names caught",
+   "note": "17 families, public test split"
+  },
+  {
+   "value": "59%",
+   "label": "unseen families",
+   "note": "8 families never trained on"
+  },
+  {
+   "value": "1.1%",
+   "label": "normal names flagged",
+   "note": "of 17,779 held-out names"
+  },
+  {
+   "value": "16/22",
+   "label": "infected machines",
+   "note": "using real unseen-family names"
+  }
+ ],
+ "sections": [
+  {
+   "id": "finds",
+   "title": "how it works",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Step",
+      "What happens"
+     ],
+     "rows": [
+      [
+       "1. Cut",
+       "Each name is cut to the part someone registered, with the Public Suffix List: `x7k2.ddns.net` becomes `x7k2`"
+      ],
+      [
+       "2. Score",
+       "12 numbers (randomness, consonant runs, digits, how common its letter runs are in real names) go into a logistic-regression model, with reasons in plain words"
+      ],
+      [
+       "3. Judge",
+       "A machine is reported when it asked for 10+ machine-made-looking names and at least half did not exist. CDN names resolve, so they go on a watch list"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "title": "run it",
+   "blocks": [
+    {
+     "type": "code",
+     "lines": [
+      "$ python -m domainsift check google.com cvyh1po636avyrsxebwbkn7.ddns.net",
+      "# a labelled practice DNS log, the same every time",
+      "$ python -m domainsift simulate office.log --seed 7",
+      "$ python -m domainsift scan office.log --format html -o report.html",
+      "# score on public data it never trained on",
+      "$ python tools/get_data.py && python tools/train.py",
+      "$ python -m domainsift evaluate names-test"
+     ]
+    },
+    {
+     "type": "log",
+     "items": [
+      {
+       "tag": "warn",
+       "label": "ALERT",
+       "text": "10.30.0.14: 121 machine-made-looking names, 111 of them did not exist"
+      },
+      {
+       "tag": "warn",
+       "label": "C2?",
+       "text": "resolved, and looks like the failed names: mxrruxudazkcr.example"
+      },
+      {
+       "tag": "info",
+       "label": "1.00",
+       "text": "qqblbjwjwglhddmvxb.example (letter runs rare in real names, long run of consonants)"
+      },
+      {
+       "tag": "info",
+       "label": "WATCH",
+       "text": "10.30.0.10: 23 odd-looking names, but most of them exist"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "title": "results",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Test split (run once)",
+      "Caught"
+     ],
+     "rows": [
+      [
+       "Normal names wrongly flagged",
+       "195 of 17,779 (1.1%)"
+      ],
+      [
+       "17 families seen in training",
+       "34,789 of 45,150 (77.1%)"
+      ],
+      [
+       "8 families never seen",
+       "12,702 of 21,404 (59.3%)"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Normal names: Chromium's HSTS preload list. Malware names: [Cucchiarelli et al. (2021)](https://github.com/chrmor/DGA_domains_dataset), 25 families from 360 Netlab. On practice office days it found **22 of 22** machines running a made-up generator and **16 of 22** running real names from never-seen families, with **0** of 378 clean machines flagged. All 6 misses were matsnu or nymaim. 2,000 damaged logs gave no unhandled errors."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "honest limits",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Case",
+      "Flagged"
+     ],
+     "rows": [
+      [
+       "Two dictionary words glued together",
+       "0 of 4"
+      ],
+      [
+       "Short random names, 6 letters",
+       "3 of 4"
+      ],
+      [
+       "Random but pronounceable syllables",
+       "0 of 4"
+      ],
+      [
+       "Brand name plus digits",
+       "0 of 4"
+      ],
+      [
+       "CDN host names (harmless)",
+       "1 of 3"
+      ],
+      [
+       "Short real brands like xkcd (harmless)",
+       "1 of 5"
+      ],
+      [
+       "Welsh and Polish place names (harmless)",
+       "1 of 4"
+      ],
+      [
+       "Malay names and Chinese pinyin (harmless)",
+       "0 of 8"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Malware that builds names from dictionary words is mostly invisible to it, and it does no online lookups such as domain age. The normal names lean towards sites on Chrome's HTTPS list. **Findings are leads to check, not proof.**"
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "safety",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Domain-Sift only reads names and logs and never looks anything up. The practice infection uses a made-up generator whose names all end in `.example`; no malware code was run to make any data. The Public Suffix List ships under the MPL 2.0."
+    }
+   ]
+  }
+ ]
+}
