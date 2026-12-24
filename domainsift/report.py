@@ -2,6 +2,7 @@
 import html
 import json
 from collections import Counter
+from datetime import datetime, timezone
 
 from . import model as M
 from . import psl
@@ -11,6 +12,14 @@ NEXT = {"likely infected": "Isolate the machine and check it for malware (MITRE 
                            "A name that resolved and looks like the failed ones is probably the control server.",
         "suspicious": "The log has no answer codes, so check whether these names existed before acting.",
         "watch": "Probably normal (CDNs and trackers use random-looking names). Look again if the count grows."}
+
+
+def _when(ts):
+    """UTC in ISO 8601, or '' when the log gave no usable time."""
+    try:
+        return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds") if ts > 0 else ""
+    except (ValueError, OverflowError, OSError):
+        return ""
 
 
 def as_dict(res, top=15):
@@ -26,6 +35,7 @@ def as_dict(res, top=15):
         main_end = endings.most_common(1)[0][0] if endings else None
         same = sorted(n for n in c.answered_flagged if psl.split(n)[2] == main_end)
         item = {"machine": c.address, "verdict": c.verdict, "reason": c.reason, "next_step": NEXT[c.verdict],
+                "first_seen": _when(c.flag_first), "last_seen": _when(c.flag_last),
                 "lookups": c.lookups, "distinct_names": len(c.names), "flagged": len(c.flagged),
                 "did_not_exist": len(c.nx_flagged), "resolved": sorted(c.answered_flagged)[:10],
                 "resolved_like_failed": same[:10],

@@ -8,8 +8,10 @@ import csv
 import gzip
 import io
 import json
+import math
 from collections import defaultdict
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
 from . import model as M
 from . import psl
@@ -85,10 +87,16 @@ def read(path):
 
 
 def _num(v):
+    """A time as seconds since 1970. Text such as 2026-11-01T05:06:40Z works too; with no zone it is UTC."""
     try:
-        return float(v)
-    except (TypeError, ValueError):
-        return 0.0
+        n = float(v)
+    except (TypeError, ValueError, OverflowError):
+        try:
+            d = datetime.fromisoformat(str(v).strip().replace("Z", "+00:00"))
+            n = (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+        except (ValueError, OverflowError):
+            return 0.0
+    return n if math.isfinite(n) else 0.0
 
 
 @dataclass
@@ -101,6 +109,8 @@ class Client:
     answered_flagged: set = field(default_factory=set)
     first: float = 0.0
     last: float = 0.0
+    flag_first: float = 0.0      # first and last lookup of a flagged name (0 = the log gave no time)
+    flag_last: float = 0.0
     verdict: str = ""
     reason: str = ""
 
@@ -125,7 +135,7 @@ def analyse(path, m=None, min_names=10, nx_share=0.5):
     for r in read(path):
         res.records += 1
         sub, label, suffix = psl.split(r.query)
-        if not label or not suffix:
+        if not label or not suffix or psl.is_local(r.query):
             res.skipped += 1
             continue
         reg = f"{label}.{suffix}"
@@ -139,6 +149,9 @@ def analyse(path, m=None, min_names=10, nx_share=0.5):
         res.scores[reg] = p
         if p >= m.threshold:
             c.flagged[reg] = p
+            if r.ts > 0:
+                c.flag_first = min(c.flag_first or r.ts, r.ts)
+                c.flag_last = max(c.flag_last, r.ts)
             if r.rcode.upper() == "NXDOMAIN":
                 c.nx_flagged.add(reg)
             elif r.rcode.upper() in ("NOERROR", "0"):

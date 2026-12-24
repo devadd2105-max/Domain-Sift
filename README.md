@@ -10,7 +10,7 @@ Domain-Sift spots machine-made domain names and the machines that look them up. 
 
 ## How it works
 
-1. **Cut each name to the part someone registered**, using Mozilla's [Public Suffix List](https://publicsuffix.org/): `mail.ox.ac.uk` becomes `ox`, `x7k2.ddns.net` becomes `x7k2`. Single words with no ending (such as Chrome's start-up probes) are skipped.
+1. **Cut each name to the part someone registered**, using Mozilla's [Public Suffix List](https://publicsuffix.org/): `mail.ox.ac.uk` becomes `ox`, `x7k2.ddns.net` becomes `x7k2`. Single words with no ending (such as Chrome's start-up probes) and local names (ending in `.local`, `.localdomain`, `.lan`, `.internal` or `.home.arpa`) are skipped.
 2. **Score the label** with a small logistic-regression model over 12 numbers: length, randomness, digits, vowels, the longest run of consonants, how often digits and letters switch, and how common its three-letter runs are in real names and in known malware names. Every score comes with reasons in plain words.
 3. **Judge each machine.** A machine is reported when it looked up 10 or more different machine-made-looking names and at least half of them did not exist. Content delivery networks also use random-looking names, but those names resolve, so they go on a watch list instead.
 
@@ -72,6 +72,7 @@ All 6 missed machines were running matsnu or nymaim. The made-up generator was w
 | Malay and Indonesian names (harmless) | 0 of 4 |
 | Welsh and Polish place names (harmless) | 1 of 4 |
 | Chinese pinyin (harmless) | 0 of 4 |
+| Long hashed asset names (harmless) | 0 of 2 |
 
 - Malware that builds names from a dictionary is mostly invisible to it. Telling those apart needs other signals, such as how new the domain is or who registered it, which Domain-Sift does not look up.
 - The normal names come from sites that chose to be on Chrome's HTTPS list, which leans towards government, company and personal sites. Names that look unlike them, such as some non-English names, are more likely to be flagged.

@@ -31,8 +31,8 @@ def main(argv=None):
         mdl = model.default()
         for n in a.names:
             sub_, label, suffix = psl.split(n)
-            if not label or not suffix:
-                print(f"{'-':>5}  {n}  (no public suffix, skipped)")
+            if not label or not suffix or psl.is_local(n):
+                print(f"{'-':>5}  {n}  (local name or no public suffix, skipped)")
                 continue
             pr = mdl.prob(label)
             why = model.reasons(mdl, label)

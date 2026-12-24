@@ -3,6 +3,7 @@ Public Suffix List (a copy ships with the package; see public_suffix_list.dat)."
 import os
 
 _RULES = None
+LOCAL = ("local", "localdomain", "localhost", "lan", "internal", "home.arpa")   # names that only work inside a network
 
 
 def _load(path=None):
@@ -34,6 +35,11 @@ def clean(host):
     if host.startswith("*."):
         host = host[2:]
     return host
+
+
+def is_local(host):
+    host = clean(host)
+    return any(host == end or host.endswith("." + end) for end in LOCAL)
 
 
 def split(host):
