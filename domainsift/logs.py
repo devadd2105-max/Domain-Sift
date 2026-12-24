@@ -59,7 +59,7 @@ def read(path):
         for l in lines:
             try:
                 row = json.loads(l)
-            except ValueError:
+            except (ValueError, RecursionError):
                 continue
             if not isinstance(row, dict):
                 continue
